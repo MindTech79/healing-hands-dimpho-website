@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healing Hands & Wellness with Dimpho · Natural Healing · DXN · Luxury Sleep</title>
+    
+    <!-- ===== FONTS ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- ===== ICONS ===== -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- ===== LEAFLET MAP ===== -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- ===== PARTICLES ===== -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        /* ============================================================
+           RESET & BRIGHT BOTANICAL PALETTE
+           ============================================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #1B5E43;
+            --primary-light: #2D8A63;
+            --primary-dark: #103B2A;
+            --sage-soft: #E6F3EC;
+            --mint-fade: #F2FAF6;
+            --cream-warm: #FCF9F4;
+            --secondary: #B6804B;
+            --secondary-light: #D4A373;
+            --secondary-dark: #8C5E32;
+            --emerald: #38A169;
+            --gold-glow: rgba(182, 128, 75, 0.18);
+            --emerald-glow: rgba(45, 138, 99, 0.16);
+            --success: #25D366;
+            --danger: #E53E3E;
+            --warning: #D69E2E;
+            --card-bg: rgba(255, 255, 255, 0.86);
+            --card-bg-tint: rgba(242, 250, 246, 0.9);
+            --glass-border: rgba(45, 138, 99, 0.22);
+            --glass-border-gold: rgba(182, 128, 75, 0.42);
+            --text-primary: #132A20;
+            --text-secondary: #3E594D;
+            --text-muted: #6C857A;
+            --font-exo: 'Exo 2', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-exo);
+            background: linear-gradient(160deg, #F4FBF7 0%, #FFFFFF 38%, #EBF6F0 72%, #F9F5EE 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+        
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #EBF6F0; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+        
+        /* ===== FAINT DISTANT PARTICLES ===== */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+        
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* ============================================================
+           BRIGHT BOTANICAL GLASS CARDS
+           ============================================================ */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 32px rgba(27, 94, 67, 0.07);
+            padding: 30px;
+        }
+        
+        .glass-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 42px rgba(27, 94, 67, 0.12);
+        }
+        
+        .glass-card.gold-glow {
+            border-color: var(--glass-border-gold);
+            box-shadow: 0 12px 36px var(--gold-glow);
+        }
+
+        .glass-card.emerald-glow {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(230, 243, 236, 0.88));
+            border-color: rgba(45, 138, 99, 0.35);
+            box-shadow: 0 12px 36px var(--emerald-glow);
+        }
+        
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 26px;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow: 0 8px 28px rgba(27, 94, 67, 0.06);
+            margin-bottom: 36px;
+        }
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        
+        .header-logo-img {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+            box-shadow: 0 6px 24px var(--gold-glow);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--primary-dark);
+        }
+
+        .header-logo-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(182, 128, 75, 0.32);
+        }
+        
+        .brand-text h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light), var(--secondary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.8px;
+            line-height: 1.15;
+        }
+        
+        .brand-text p {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            font-family: var(--font-mono);
+            margin-top: 5px;
+            font-weight: 700;
+        }
+        
+        .brand-text .tagline {
+            font-size: 0.82rem;
+            color: var(--secondary-dark);
+            font-style: italic;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        /* ===== NAVIGATION ===== */
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-light);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .btn-whatsapp-nav {
+            background: linear-gradient(135deg, #25D366, #1DA851);
+            padding: 10px 22px;
+            border-radius: 60px;
+            color: #fff !important;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.28);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-whatsapp-nav::after { display: none !important; }
+        .btn-whatsapp-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .hero {
+            text-align: center;
+            padding: 32px 20px 50px;
+            background: radial-gradient(circle at top center, rgba(230, 243, 236, 0.9) 0%, rgba(255, 255, 255, 0) 75%);
+            border-radius: 32px;
+        }
+        
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            letter-spacing: -0.8px;
+        }
+        
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.12rem;
+            color: var(--text-secondary);
+            max-width: 780px;
+            margin: 0 auto 30px;
+            line-height: 1.85;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+        
+        .badge {
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border);
+            border-radius: 60px;
+            padding: 9px 20px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: 0 4px 14px rgba(27, 94, 67, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .badge:hover {
+            background: var(--sage-soft);
+            border-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        .badge i { margin-right: 7px; color: var(--secondary-dark); }
+        
+        /* ============================================================
+           SECTIONS & GRIDS
+           ============================================================ */
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            text-align: center;
+            color: var(--primary-dark);
+            letter-spacing: -0.5px;
+        }
+        
+        .section-title span {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 740px;
+            margin: 0 auto 34px;
+            line-height: 1.75;
+            font-size: 0.98rem;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        /* ============================================================
+           SLOW-GLIDING PRODUCT FLYER SHOWCASE + LIGHTBOX
+           ============================================================ */
+        .flyer-showcase-wrapper {
+            position: relative;
+            overflow: hidden;
+            padding: 18px 0 26px;
+            border-radius: 24px;
+            background: linear-gradient(90deg, rgba(230, 243, 236, 0.65), rgba(255, 255, 255, 0.95), rgba(252, 249, 244, 0.75));
+            border: 1px solid var(--glass-border);
+        }
+
+        .flyer-controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .flyer-hint {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--primary);
+            background: #FFFFFF;
+            padding: 7px 14px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .flyer-nav-btns {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .flyer-ctrl-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border-gold);
+            color: var(--primary-dark);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-family: var(--font-exo);
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .flyer-ctrl-btn:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+
+        .flyer-viewport {
+            width: 100%;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 8px 24px;
+        }
+
+        .flyer-viewport::-webkit-scrollbar { display: none; }
+
+        .flyer-track {
+            display: flex;
+            gap: 22px;
+            width: max-content;
+        }
+
+        .flyer-slide-card {
+            width: 265px;
+            flex-shrink: 0;
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(27, 94, 67, 0.08);
+            cursor: pointer;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flyer-slide-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--secondary);
+            box-shadow: 0 16px 36px rgba(27, 94, 67, 0.16);
+        }
+
+        .flyer-thumb-wrap {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            background: #F4FBF7;
+            overflow: hidden;
+        }
+
+        .flyer-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .flyer-slide-card:hover .flyer-thumb-wrap img {
+            transform: scale(1.04);
+        }
+
+        .flyer-zoom-badge {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(19, 42, 32, 0.85);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        .flyer-cat-pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .flyer-cat-pill.wellness {
+            background: rgba(27, 94, 67, 0.92);
+            color: #FFFFFF;
+        }
+
+        .flyer-cat-pill.bedding {
+            background: rgba(182, 128, 75, 0.95);
+            color: #FFFFFF;
+        }
+
+        .flyer-card-footer {
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            border-top: 1px solid rgba(45, 138, 99, 0.12);
+        }
+
+        .flyer-card-footer span {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        .flyer-card-footer small {
+            color: var(--primary-light);
+            font-weight: 700;
+            font-size: 0.78rem;
+        }
+
+        /* ===== FULLSCREEN IMAGE LIGHTBOX MODAL ===== */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(12, 28, 21, 0.88);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox-modal.open {
+            display: flex;
+        }
+
+        .lightbox-dialog {
+            background: #FFFFFF;
+            border-radius: 26px;
+            max-width: 860px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            padding: 22px;
+            position: relative;
+            text-align: center;
+        }
+
+        .lightbox-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 12px;
+        }
+
+        .lightbox-top h3 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            text-align: left;
+        }
+
+        .lightbox-close {
+            background: var(--sage-soft);
+            border: 1px solid var(--glass-border);
+            color: var(--primary-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        .lightbox-close:hover {
+            background: var(--danger);
+            color: #FFFFFF;
+        }
+
+        .lightbox-img-box {
+            background: #F4FBF7;
+            border-radius: 18px;
+            padding: 10px;
+            margin-bottom: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .lightbox-img-box img {
+            max-width: 100%;
+            max-height: 62vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+
+        .lightbox-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================================
+           PRODUCT PORTFOLIO & FILTER TABS
+           ============================================================ */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .filter-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 10px 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: var(--font-exo);
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-color: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 6px 20px var(--emerald-glow);
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 26px;
+            background: #FFFFFF;
+        }
+
+        .product-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 12px;
+            border-radius: 50px;
+            background: var(--sage-soft);
+            color: var(--primary);
+            border: 1px solid rgba(45, 138, 99, 0.25);
+            margin-bottom: 14px;
+            width: fit-content;
+            font-weight: 700;
+        }
+
+        .product-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--sage-soft), #FFFFFF);
+            border: 1px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .product-card .spec {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--secondary-dark);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .product-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 16px;
+        }
+
+        .product-benefits {
+            list-style: none;
+            margin-bottom: 20px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .product-benefits li {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .product-benefits li i {
+            color: var(--primary-light);
+            margin-top: 4px;
+            font-size: 0.78rem;
+        }
+
+        .btn-order-wa {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #25D366, #1DA851);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+        }
+
+        .btn-order-wa:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.38);
+        }
+
+        /* ============================================================
+           WELLNESS BALANCE MINI-GAME (BRIGHT BOTANICAL)
+           ============================================================ */
+        .game-box {
+            max-width: 840px;
+            margin: 0 auto;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px 22px;
+            margin-bottom: 22px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--primary-dark);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .game-question-card {
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border-gold);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 20px rgba(27, 94, 67, 0.05);
+        }
+
+        .game-question-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-top: 6px;
+        }
+
+        .game-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .game-option-btn {
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            color: var(--text-primary);
+            font-family: var(--font-exo);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .game-option-btn:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: var(--sage-soft);
+            transform: translateY(-2px);
+        }
+
+        .game-option-btn.correct {
+            background: rgba(37, 211, 102, 0.16);
+            border-color: #1DA851;
+            color: var(--primary-dark);
+        }
+
+        .game-option-btn.wrong {
+            background: rgba(229, 62, 62, 0.12);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .game-feedback {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 1px solid var(--secondary);
+            display: none;
+            text-align: center;
+            color: var(--text-primary);
+        }
+
+        /* ============================================================
+           MISSION & FULL MAP PIN
+           ============================================================ */
+        .mission-text {
+            font-size: 1.02rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+        
+        .mission-text strong { color: var(--primary-dark); font-weight: 800; }
+        .mission-text .highlight { color: var(--primary); font-weight: 700; }
+        
+        .map-container {
+            height: 430px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: #E6F3EC;
+            position: relative;
+        }
+        
+        #coverageMap, #formPinMap, #contactMap {
+            height: 100%;
+            width: 100%;
+        }
+
+        .area-picker-panel {
+            background: var(--mint-fade);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .search-results-dropdown {
+            margin-top: 6px;
+            max-height: 180px;
+            overflow-y: auto;
+            background: #FFFFFF;
+            border: 1px solid var(--secondary);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .search-result-item {
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(45, 138, 99, 0.12);
+            transition: background 0.2s ease;
+        }
+
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-item:hover { background: var(--sage-soft); color: var(--primary-dark); }
+
+        .pin-readout {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border-gold);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--primary-dark);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* ============================================================
+           WELLNESS QUESTIONNAIRE FORM (FormSubmit)
+           ============================================================ */
+        .form-section-label {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 8px;
+            margin: 26px 0 18px;
+        }
+
+        .form-group { margin-bottom: 18px; }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-family: var(--font-mono);
+        }
+        
+        .form-group label i { margin-right: 6px; color: var(--secondary-dark); }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 16px;
+            background: #FFFFFF;
+            border: 1px solid rgba(45, 138, 99, 0.3);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: var(--font-exo);
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-light);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(45, 138, 99, 0.14);
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .checkbox-pill {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border);
+            padding: 11px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.25s ease;
+        }
+
+        .checkbox-pill:hover {
+            border-color: var(--primary-light);
+            background: var(--sage-soft);
+        }
+
+        .checkbox-pill input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .disclaimer-box {
+            background: var(--cream-warm);
+            border: 1px solid var(--glass-border-gold);
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+        
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border: none;
+            padding: 14px 34px;
+            border-radius: 60px;
+            color: #FFFFFF;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.98rem;
+            font-family: var(--font-exo);
+            box-shadow: 0 6px 20px rgba(27, 94, 67, 0.22);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(27, 94, 67, 0.32);
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #1DA851);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.28);
+        }
+        
+        .btn-whatsapp:hover {
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+            color: #132A20;
+            box-shadow: 0 6px 20px var(--gold-glow);
+        }
+        
+        .btn-gold:hover {
+            box-shadow: 0 10px 28px rgba(182, 128, 75, 0.35);
+            transform: translateY(-3px);
+        }
+        
+        #formSuccess {
+            display: none;
+            background: var(--mint-fade);
+            border: 2px solid #1DA851;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--primary-dark);
+        }
+        
+        /* ============================================================
+           CONTACT, FAQ & FOOTER
+           ============================================================ */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .contact-item:last-child { border-bottom: none; }
+        .contact-item i { font-size: 1.3rem; color: var(--primary); width: 35px; text-align: center; margin-top: 3px; }
+        .contact-item strong { color: var(--primary-dark); display: block; margin-bottom: 3px; font-size: 0.92rem; }
+        .contact-item a { color: var(--primary); font-weight: 700; text-decoration: none; transition: 0.3s; }
+        .contact-item a:hover { color: var(--secondary-dark); }
+        .contact-item .sub { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .faq-item { margin-bottom: 12px; }
+        .faq-question {
+            background: #FFFFFF;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 18px 22px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--primary-dark);
+        }
+        .faq-question:hover { border-color: var(--secondary); background: var(--mint-fade); }
+        .faq-question i { color: var(--secondary-dark); transition: transform 0.3s ease; }
+        .faq-question.active i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 22px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+        .faq-answer.active { max-height: 300px; padding: 16px 22px; }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 0 30px;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 50px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .footer-links a:hover { color: var(--primary); }
+
+        /* ============================================================
+           FLOATING WHATSAPP & CALL BUBBLES
+           ============================================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+        }
+        
+        .whatsapp-float a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            background: linear-gradient(135deg, #25D366, #1DA851);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.95rem;
+            text-decoration: none;
+            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.42);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .whatsapp-float a::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #25D366;
+            animation: pulse-whatsapp 2.2s infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% { transform: scale(1); opacity: 0.65; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        
+        .contact-bubble {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 998;
+        }
+        
+        .contact-bubble a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            background: #FFFFFF;
+            border: 2px solid var(--secondary);
+            border-radius: 60px;
+            color: var(--primary-dark);
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.9rem;
+            box-shadow: 0 6px 22px rgba(27, 94, 67, 0.14);
+            transition: all 0.3s ease;
+        }
+
+        .contact-bubble a:hover {
+            background: var(--sage-soft);
+            transform: translateY(-2px);
+        }
+        
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 960px) {
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .checkbox-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .game-options { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.3rem; }
+            .header { flex-direction: column; text-align: center; }
+            .logo-area { flex-direction: column; }
+            .nav-links { justify-content: center; }
+            .contact-bubble a span { display: none; }
+            .contact-bubble a { padding: 15px; border-radius: 50%; }
+            .flyer-slide-card { width: 230px; }
+            .flyer-thumb-wrap { height: 270px; }
+        }
+
+        @media (max-width: 480px) {
+            .checkbox-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================================
+         FAINT DISTANT BOTANICAL PARTICLES
+         ============================================================ -->
+    <div id="particles-js"></div>
+    
+    <!-- ============================================================
+         WHATSAPP FLOATING BUTTON
+         ============================================================ -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20visited%20Healing%20Hands%20%26%20Wellness%20and%20would%20like%20to%20enquire%20about%20your%20products." target="_blank" aria-label="WhatsApp Dimpho">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+    
+    <!-- ============================================================
+         STICKY CALL BUBBLE
+         ============================================================ -->
+    <div class="contact-bubble">
+        <a href="tel:0734228762" aria-label="Call Dimpho">
+            <i class="fas fa-phone" style="color: var(--primary);"></i>
+            <span>073 422 8762</span>
+        </a>
+    </div>
+
+    <!-- ============================================================
+         FULLSCREEN LIGHTBOX MODAL FOR CLICKED PRODUCT FLYERS
+         ============================================================ -->
+    <div class="lightbox-modal" id="flyerLightbox" onclick="closeLightboxOnBackdrop(event)">
+        <div class="lightbox-dialog">
+            <div class="lightbox-top">
+                <h3 id="lightboxTitle">Product Health Benefits &amp; Details</h3>
+                <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close flyer preview">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="lightbox-img-box">
+                <img id="lightboxImage" src="" alt="Product Flyer Full View">
+            </div>
+            <div class="lightbox-actions">
+                <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">
+                    <i class="fas fa-circle-info" style="color: var(--secondary-dark);"></i> Read full nutritional &amp; wellness benefits above
+                </span>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="flyer-ctrl-btn" onclick="stepLightbox(-1)"><i class="fas fa-chevron-left"></i> Prev</button>
+                    <button class="flyer-ctrl-btn" onclick="stepLightbox(1)">Next <i class="fas fa-chevron-right"></i></button>
+                    <a id="lightboxWhatsappBtn" href="https://wa.me/27734228762" target="_blank" class="btn-primary btn-whatsapp" style="padding: 10px 22px; font-size: 0.88rem;">
+                        <i class="fab fa-whatsapp"></i> Enquire on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        
+        <!-- ============================================================
+             HEADER
+             ============================================================ -->
+        <header class="header">
+            <div class="logo-area">
+                <img
+                    src="https://i.postimg.cc/5tB9dxcy/Healing-hands-wellness-emblem-de-5d5f22f7.jpg"
+                    alt="Healing Hands & Wellness with Dimpho Emblem"
+                    class="header-logo-img"
+                    onerror="this.style.display='none'"
+                >
+                <div class="brand-text">
+                    <h1>Healing Hands &amp; Wellness</h1>
+                    <p>WITH DIMPHO · NATURAL HEALTH · DXN · LUXURY SLEEP</p>
+                    <div class="tagline">"Nourishing Body, Mind &amp; Home — Naturally"</div>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#flyer-slider">Product Flyers</a>
+                <a href="#portfolio">Catalog</a>
+                <a href="#wellness-game">Wellness Game</a>
+                <a href="#questionnaire">Consultation</a>
+                <a href="#contact">Contact</a>
+                <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20or%20enquire%20about%20your%20wellness%20range." target="_blank" class="btn-whatsapp-nav">
+                    <i class="fab fa-whatsapp"></i> 073 422 8762
+                </a>
+            </nav>
+        </header>
+        
+        <!-- ============================================================
+             HERO
+             ============================================================ -->
+        <section class="hero">
+            <h1>Holistic Healing,<br><span>Vitality &amp; Restful Living</span></h1>
+            <p>Welcome to <strong>Healing Hands &amp; Wellness with Dimpho</strong>. Passionate about natural healing and community well-being, we bring you the complete range of trusted <strong>DXN botanical supplements &amp; beverages</strong> alongside <strong>luxury home bedding</strong> for deep, restorative rest.</p>
+            <div class="hero-badges">
+                <span class="badge"><i class="fas fa-brain"></i> DXN Lion's Mane</span>
+                <span class="badge"><i class="fas fa-seedling"></i> Spirulina Cereal</span>
+                <span class="badge"><i class="fas fa-mug-hot"></i> Lingzhi Black Coffee</span>
+                <span class="badge"><i class="fas fa-spa"></i> Ganocelium &amp; Massage Oil</span>
+                <span class="badge"><i class="fas fa-bed"></i> Luxury Comforter Sets</span>
+            </div>
+            <div style="margin-top: 26px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#flyer-slider" class="btn-primary"><i class="fas fa-images"></i> View Health Benefit Flyers</a>
+                <a href="#questionnaire" class="btn-primary btn-gold"><i class="fas fa-clipboard-list"></i> Start Wellness Consultation</a>
+                <a href="https://wa.me/27734228762?text=Sawubona%20Dimpho%2C%20please%20share%20your%20product%20price%20list." target="_blank" class="btn-primary btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Dimpho</a>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             SLOW-GLIDING PRODUCT FLYERS CAROUSEL (WELLNESS FIRST, BEDDING LAST)
+             ============================================================ -->
+        <section id="flyer-slider" style="margin-bottom: 50px;">
+            <div class="glass-card emerald-glow" style="padding: 28px 22px;">
+                <h2 class="section-title">Product Range &amp; <span>Health Benefit Flyers</span></h2>
+                <p class="section-subtitle" style="margin-bottom: 22px;">
+                    Gliding slowly so you can browse comfortably—<strong>click any flyer</strong> to open it full-screen and read its health benefits, ingredients, or bedding details.
+                </p>
+
+                <div class="flyer-showcase-wrapper" id="flyerShowcaseWrapper">
+                    <div class="flyer-controls-bar">
+                        <span class="flyer-hint">
+                            <i class="fas fa-hand-pointer" style="color: var(--secondary-dark);"></i> Hover to pause · Click any flyer to open &amp; read
+                        </span>
+                        <div class="flyer-nav-btns">
+                            <button type="button" class="flyer-ctrl-btn" onclick="scrollFlyers(-300)">
+                                <i class="fas fa-chevron-left"></i> Prev
+                            </button>
+                            <button type="button" class="flyer-ctrl-btn" id="pauseToggleBtn" onclick="toggleFlyerAutoplay()">
+                                <i class="fas fa-pause"></i> Pause Glide
+                            </button>
+                            <button type="button" class="flyer-ctrl-btn" onclick="scrollFlyers(300)">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flyer-viewport" id="flyerViewport">
+                        <div class="flyer-track" id="flyerTrack"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================================
+             ABOUT + COVERAGE MAP
+             ============================================================ -->
+        <section id="about">
+            <div class="glass-card gold-glow">
+                <div class="grid-2" style="align-items: start; margin-bottom: 0;">
+                    <div>
+                        <h2 class="section-title" style="text-align: left; font-size: 2rem;">Healing &amp; <span>Social Well-Being</span></h2>
+                        <div class="mission-text">
+                            <p>At <strong>Healing Hands &amp; Wellness with Dimpho</strong>, we believe true wellness begins with daily nourishment, mental clarity, and a peaceful home environment.</p>
+                            <br>
+                            <p>Whether you are looking to sharpen your focus with <span class="highlight">DXN Lion's Mane</span>, boost daily nutrition with <span class="highlight">Spirulina Cereal</span>, unwind with <span class="highlight">Gano Massage Oil</span>, or transform your bedroom into a sanctuary with plush <span class="highlight">luxury bedding</span> — Dimpho offers personalized guidance tailored to your lifestyle.</p>
+                            <br>
+                            <p>We proudly serve families, students, and professionals across <span class="highlight">Gauteng and North West</span> with direct WhatsApp support and reliable delivery.</p>
+                            <div style="margin-top: 25px; display: flex; gap: 14px; flex-wrap: wrap;">
+                                <a href="#questionnaire" class="btn-primary"><i class="fas fa-user-check"></i> Personalize Your Plan</a>
+                                <a href="#wellness-game" class="btn-primary btn-gold"><i class="fas fa-gamepad"></i> Play Wellness Matcher</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="map-container">
+                            <div id="coverageMap"></div>
+                        </div>
+                        <p style="text-align: center; margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary); font-family: var(--font-mono);">
+                            <i class="fas fa-map-pin" style="color: var(--secondary-dark);"></i> Delivery &amp; Community Outreach across Gauteng &amp; North West
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================================
+             PRODUCT PORTFOLIO (FILTERABLE)
+             ============================================================ -->
+        <section id="portfolio" style="margin-top: 55px;">
+            <h2 class="section-title">Wellness &amp; Home <span>Catalog</span></h2>
+            <p class="section-subtitle">
+                Filter by category and tap any item to enquire or order directly with Dimpho on WhatsApp.
+            </p>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterProducts('all', this)">All Products (9)</button>
+                <button class="filter-btn" onclick="filterProducts('supplements', this)">DXN Supplements &amp; Drinks</button>
+                <button class="filter-btn" onclick="filterProducts('bodycare', this)">Body &amp; Skin Care</button>
+                <button class="filter-btn" onclick="filterProducts('bedding', this)">Luxury Bedding &amp; Sleep</button>
+            </div>
+
+            <div class="grid-3" id="productGrid">
+                <!-- 1. DXN Lion's Mane -->
+                <div class="glass-card product-card gold-glow" data-category="supplements">
+                    <div>
+                        <span class="product-tag">DXN Natural Supplement</span>
+                        <div class="product-icon-box"><i class="fas fa-brain"></i></div>
+                        <h3>DXN Lion's Mane Tablets</h3>
+                        <div class="spec">120 Tablets · Hericium erinaceus</div>
+                        <p>Medicinal mushroom supplement crafted to support mental clarity, memory retention, and nervous system balance.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> Supports daily focus &amp; productivity</li>
+                            <li><i class="fas fa-check-circle"></i> Nourishes brain, heart &amp; gut function</li>
+                            <li><i class="fas fa-check-circle"></i> Ideal for students &amp; professionals</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20DXN%20Lion's%20Mane%20Tablets." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+
+                <!-- 2. DXN Spirulina Cereal -->
+                <div class="glass-card product-card" data-category="supplements">
+                    <div>
+                        <span class="product-tag">DXN Daily Nutrition</span>
+                        <div class="product-icon-box"><i class="fas fa-bowl-food"></i></div>
+                        <h3>DXN Spirulina Cereal</h3>
+                        <div class="spec">Instant High-Fiber Wheat &amp; Spirulina</div>
+                        <p>Wholesome cereal enriched with nutrient-dense spirulina powder for sustained energy and a balanced breakfast.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> Rich in natural plant nutrients &amp; fiber</li>
+                            <li><i class="fas fa-check-circle"></i> Supports healthy digestion &amp; vitality</li>
+                            <li><i class="fas fa-check-circle"></i> Quick preparation with warm water</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20DXN%20Spirulina%20Cereal." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+
+                <!-- 3. DXN Lingzhi Black Coffee -->
+                <div class="glass-card product-card gold-glow" data-category="supplements">
+                    <div>
+                        <span class="product-tag">DXN Functional Beverage</span>
+                        <div class="product-icon-box"><i class="fas fa-mug-hot"></i></div>
+                        <h3>DXN Lingzhi Black Coffee</h3>
+                        <div class="spec">Organic Coffee + Ganoderma Extract</div>
+                        <p>Smooth, sugar-free alkaline black coffee infused with pure Reishi mushroom extract for jitter-free alertness.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> Elevates mood &amp; clean daily energy</li>
+                            <li><i class="fas fa-check-circle"></i> Rich in natural antioxidants</li>
+                            <li><i class="fas fa-check-circle"></i> Gentle on the stomach</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20DXN%20Lingzhi%20Black%20Coffee." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+
+                <!-- 4. DXN Ganocelium (GL) -->
+                <div class="glass-card product-card" data-category="supplements">
+                    <div>
+                        <span class="product-tag">DXN Cellular Support</span>
+                        <div class="product-icon-box"><i class="fas fa-capsules"></i></div>
+                        <h3>DXN Ganocelium (GL)</h3>
+                        <div class="spec">30 / 90 Capsules &amp; 15g Powder</div>
+                        <p>Harvested from young Ganoderma mycelium to support oxygen flow, stamina, and overall body equilibrium.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> Supports healthy circulation &amp; oxygen supply</li>
+                            <li><i class="fas fa-check-circle"></i> Helps maintain metabolic balance</li>
+                            <li><i class="fas fa-check-circle"></i> Available in capsules or pure powder</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20DXN%20Ganocelium%20(GL)." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+
+                <!-- 5. DXN Gano Massage Oil -->
+                <div class="glass-card product-card gold-glow" data-category="bodycare">
+                    <div>
+                        <span class="product-tag">DXN Body &amp; Relaxation</span>
+                        <div class="product-icon-box"><i class="fas fa-droplet"></i></div>
+                        <h3>DXN Gano Massage Oil</h3>
+                        <div class="spec">75ml · Palm Oil &amp; Ganoderma Extract</div>
+                        <p>100% natural soothing massage blend enriched with Reishi mushroom extract to calm tired muscles and nourish skin.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> Soothes muscle tension &amp; body fatigue</li>
+                            <li><i class="fas fa-check-circle"></i> Deeply moisturizes &amp; softens skin</li>
+                            <li><i class="fas fa-check-circle"></i> Gentle &amp; suitable for all skin types</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20DXN%20Gano%20Massage%20Oil." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+
+                <!-- 6. DXN Aloe.V & Ganozhi Personal Care -->
+                <div class="glass-card product-card" data-category="bodycare">
+                    <div>
+                        <span class="product-tag">DXN Natural Skincare</span>
+                        <div class="product-icon-box"><i class="fas fa-spa"></i></div>
+                        <h3>DXN Aloe.V &amp; Ganozhi Care</h3>
+                        <div class="spec">Botanical Aloe Vera &amp; Reishi Range</div>
+                        <p>Gentle plant-based cleansing and skin-hydrating formulations designed for healthy, radiant everyday care.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> Hydrates &amp; calms sensitive skin</li>
+                            <li><i class="fas fa-check-circle"></i> Botanical aloe &amp; Ganoderma extracts</li>
+                            <li><i class="fas fa-check-circle"></i> Full family personal care range available</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20enquire%20about%20DXN%20Aloe.V%20and%20Ganozhi%20skincare." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+
+                <!-- 7. Rosemary's Velvet Fitted Sheet Set -->
+                <div class="glass-card product-card" data-category="bedding">
+                    <div>
+                        <span class="product-tag">Luxury Home &amp; Sleep</span>
+                        <div class="product-icon-box"><i class="fas fa-bed"></i></div>
+                        <h3>Rosemary's Embossed Velvet Set</h3>
+                        <div class="spec">Plush Burgundy Fitted Sheet &amp; Pillowcases</div>
+                        <p>Ultra-soft embossed velvet bedding designed for warm, cozy nights and an elegant bedroom finish.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> Rich embossed monogram texture</li>
+                            <li><i class="fas fa-check-circle"></i> Deep-pocket fitted sheet + matching pillows</li>
+                            <li><i class="fas fa-check-circle"></i> Warm, breathable plush comfort</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20Rosemary's%20Velvet%20Bedding%20Set." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+
+                <!-- 8. 7-Pcs Moffy Comforter Set -->
+                <div class="glass-card product-card gold-glow" data-category="bedding">
+                    <div>
+                        <span class="product-tag">Luxury Home &amp; Sleep</span>
+                        <div class="product-icon-box"><i class="fas fa-cloud-moon"></i></div>
+                        <h3>7-Pcs Moffy Comforter Set</h3>
+                        <div class="spec">Super King Size (230×250cm) · MOFFY-006</div>
+                        <p>Serene sky-blue textured floral comforter ensemble complete with matching shams and decorative cushions.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> 1 Super King Comforter + 2 Pillowshams</li>
+                            <li><i class="fas fa-check-circle"></i> 2 Digital Print Pillowcases + 2 Cushions</li>
+                            <li><i class="fas fa-check-circle"></i> Soft, durable luxury weave</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20the%207-Pcs%20Moffy%20Comforter%20Set." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+
+                <!-- 9. ABI 10-Pcs Frilled Combo Set -->
+                <div class="glass-card product-card" data-category="bedding">
+                    <div>
+                        <span class="product-tag">Luxury Home &amp; Sleep</span>
+                        <div class="product-icon-box"><i class="fas fa-crown"></i></div>
+                        <h3>ABI 10-Pcs Frilled Combo Set</h3>
+                        <div class="spec">Royal Purple Quilted Comforter &amp; Sheet</div>
+                        <p>Complete 10-piece royal purple bedroom transformation featuring elegant frilled detailing and 8 pillowcases.</p>
+                        <ul class="product-benefits">
+                            <li><i class="fas fa-check-circle"></i> 1 Frilled Comforter + 1 Frilled Bed Sheet</li>
+                            <li><i class="fas fa-check-circle"></i> 4 Continental + 4 Standard Pillowcases</li>
+                            <li><i class="fas fa-check-circle"></i> Complete coordinated bedroom set</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20order%20the%20ABI%2010-Pcs%20Frilled%20Combo%20Set." target="_blank" class="btn-order-wa">
+                        <i class="fab fa-whatsapp"></i> Order / Ask Price
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             INTERACTIVE MINI-GAME: WELLNESS BALANCE MATCHER
+             ============================================================ -->
+        <section id="wellness-game" style="margin-top: 55px;">
+            <div class="glass-card emerald-glow game-box">
+                <h2 class="section-title">Interactive <span>Wellness Matcher</span></h2>
+                <p class="section-subtitle" style="margin-bottom: 22px;">
+                    Test your holistic wellness knowledge! Match each daily wellness challenge with the best natural support from Dimpho's range.
+                </p>
+
+                <div class="game-stats">
+                    <span><i class="fas fa-star" style="color: var(--warning);"></i> Score: <strong id="gameScore">0</strong> / 5</span>
+                    <span><i class="fas fa-layer-group" style="color: var(--secondary-dark);"></i> Question: <strong id="gameStep">1</strong> of 5</span>
+                    <button onclick="resetGame()" style="background: var(--sage-soft); border: 1px solid var(--primary-light); color: var(--primary-dark); padding: 5px 14px; border-radius: 20px; cursor: pointer; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700;">
+                        <i class="fas fa-rotate-right"></i> Restart
+                    </button>
+                </div>
+
+                <div id="gamePlayArea">
+                    <div class="game-question-card">
+                        <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--secondary-dark); font-weight: 700; text-transform: uppercase;">Daily Wellness Scenario</span>
+                        <h3 id="gamePrompt">Loading challenge...</h3>
+                    </div>
+
+                    <div class="game-options" id="gameOptions"></div>
+
+                    <div class="game-feedback" id="gameFeedback">
+                        <p id="gameFeedbackText" style="margin-bottom: 14px; font-size: 0.96rem; font-weight: 600;"></p>
+                        <button class="btn-primary btn-gold" onclick="nextQuestion()" id="nextQuestionBtn">
+                            Next Challenge <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="gameResultArea" style="display: none; text-align: center; padding: 20px 10px;">
+                    <i class="fas fa-award" style="font-size: 3.2rem; color: var(--secondary-dark); margin-bottom: 14px;"></i>
+                    <h3 id="finalScoreTitle" style="font-size: 1.6rem; color: var(--primary-dark); margin-bottom: 10px;"></h3>
+                    <p id="finalScoreSummary" style="color: var(--text-secondary); max-width: 560px; margin: 0 auto 24px;"></p>
+                    <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+                        <a id="gameWhatsappLink" href="https://wa.me/27734228762" target="_blank" class="btn-primary btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Claim Free Wellness Advice on WhatsApp
+                        </a>
+                        <button onclick="resetGame()" class="btn-primary">
+                            <i class="fas fa-redo"></i> Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================================
+             WELLNESS & ALLERGY QUESTIONNAIRE (FormSubmit -> nyapholidimpho@gmail.com)
+             ============================================================ -->
+        <section id="questionnaire" style="margin-top: 55px;">
+            <div class="glass-card gold-glow">
+                <h2 class="section-title">Personal Wellness <span>Questionnaire</span></h2>
+                <p class="section-subtitle">
+                    Help Dimpho understand your age, allergies, and daily health or home comfort goals—and select, search, or pin your area on the full map.
+                </p>
+                
+                <form id="wellnessForm" action="https://formsubmit.co/nyapholidimpho@gmail.com" method="POST">
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="Healing Hands & Wellness — New Client Wellness Questionnaire">
+                    <input type="hidden" name="_cc" value="mindtech.industriesai@gmail.com">
+                    <input type="hidden" name="_captcha" value="true">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" id="pinnedCoordsInput" name="pinned_map_coordinates" value="-26.2248, 28.4044">
+                    
+                    <div class="form-section-label"><i class="fas fa-user-circle"></i> 1. Personal Details</div>
+                    <div class="grid-2" style="margin-bottom: 0; gap: 20px;">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Full Name *</label>
+                            <input type="text" name="full_name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-cake-candles"></i> Age (Years) *</label>
+                            <input type="number" name="age" min="1" max="120" placeholder="e.g. 34" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="margin-bottom: 0; gap: 20px;">
+                        <div class="form-group">
+                            <label><i class="fab fa-whatsapp"></i> WhatsApp / Phone Number *</label>
+                            <input type="tel" name="phone" placeholder="e.g. 073 000 0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Client Email Address</label>
+                            <input type="email" name="client_email" placeholder="client@email.com">
+                        </div>
+                    </div>
+
+                    <div class="form-section-label"><i class="fas fa-map-location-dot"></i> 2. Select, Type/Search &amp; Pin Your Area (Gauteng &amp; North West)</div>
+                    <div class="area-picker-panel">
+                        <div class="grid-2" style="margin-bottom: 14px; gap: 16px;">
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label><i class="fas fa-list-ul"></i> Select Town / Township from List *</label>
+                                <select id="areaSelect" onchange="handleAreaDropdownChange(this.value)">
+                                    <option value="">-- Choose an area in Gauteng or North West --</option>
+                                    <optgroup label="Gauteng — Ekurhuleni &amp; East Rand">
+                                        <option value="Daveyton, Gauteng|-26.2248,28.4044">Daveyton, Gauteng</option>
+                                        <option value="Watville, Benoni, Gauteng|-26.2156,28.3489">Watville, Benoni, Gauteng</option>
+                                        <option value="Tembisa, Gauteng|-25.9964,28.2268">Tembisa, Gauteng</option>
+                                        <option value="Katlehong, Gauteng|-26.3375,28.1558">Katlehong, Gauteng</option>
+                                        <option value="Vosloorus, Gauteng|-26.3558,28.2106">Vosloorus, Gauteng</option>
+                                        <option value="Tsakane, Brakpan, Gauteng|-26.3647,28.3747">Tsakane, Brakpan, Gauteng</option>
+                                        <option value="Kwa-Thema, Springs, Gauteng|-26.2842,28.4578">Kwa-Thema, Springs, Gauteng</option>
+                                    </optgroup>
+                                    <optgroup label="Gauteng — Johannesburg, Tshwane &amp; Vaal">
+                                        <option value="Soweto, Johannesburg, Gauteng|-26.2485,27.8540">Soweto, Johannesburg, Gauteng</option>
+                                        <option value="Alexandra, Johannesburg, Gauteng|-26.1036,28.0972">Alexandra, Johannesburg, Gauteng</option>
+                                        <option value="Johannesburg / Sandton, Gauteng|-26.2041,28.0473">Johannesburg / Sandton, Gauteng</option>
+                                        <option value="Mamelodi, Pretoria, Gauteng|-25.7145,28.3522">Mamelodi, Pretoria, Gauteng</option>
+                                        <option value="Soshanguve, Pretoria, Gauteng|-25.5126,28.0816">Soshanguve, Pretoria, Gauteng</option>
+                                        <option value="Atteridgeville, Pretoria, Gauteng|-25.7689,28.0753">Atteridgeville, Pretoria, Gauteng</option>
+                                        <option value="Sebokeng / Evaton, Vaal, Gauteng|-26.5789,27.8478">Sebokeng / Evaton, Vaal, Gauteng</option>
+                                    </optgroup>
+                                    <optgroup label="North West Province">
+                                        <option value="Rustenburg / Tlhabane, North West|-25.6676,27.2421">Rustenburg / Tlhabane, North West</option>
+                                        <option value="Phokeng, Rustenburg, North West|-25.5833,27.1667">Phokeng, Rustenburg, North West</option>
+                                        <option value="Mahikeng / Montshiwa, North West|-25.8653,25.6442">Mahikeng / Montshiwa, North West</option>
+                                        <option value="Klerksdorp / Jouberton, North West|-26.8521,26.6667">Klerksdorp / Jouberton, North West</option>
+                                        <option value="Potchefstroom / Ikageng, North West|-26.7145,27.0970">Potchefstroom / Ikageng, North West</option>
+                                        <option value="Brits / Oukasie, North West|-25.6347,27.7803">Brits / Oukasie, North West</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label><i class="fas fa-magnifying-glass-location"></i> Type &amp; Search Suburb / Township / Area *</label>
+                                <input
+                                    type="text"
+                                    id="areaSearchInput"
+                                    name="location"
+                                    placeholder="Type area name (e.g. Daveyton, Rustenburg, Soweto, Brits)..."
+                                    oninput="handleAreaTypeSearch(this.value)"
+                                    autocomplete="off"
+                                    required
+                                >
+                                <div id="areaSearchResults" class="search-results-dropdown"></div>
+                            </div>
+                        </div>
+
+                        <div class="map-container">
+                            <div id="formPinMap"></div>
+                        </div>
+
+                        <div class="pin-readout">
+                            <span><i class="fas fa-location-dot" style="color: var(--secondary-dark);"></i> Selected Area: <strong id="selectedAreaLabel">Daveyton, Gauteng</strong></span>
+                            <span>Pin Coords: <strong id="pinCoordsLabel">-26.2248, 28.4044</strong> (Click map or drag pin)</span>
+                        </div>
+                    </div>
+
+                    <div class="form-section-label"><i class="fas fa-shield-heart"></i> 3. Allergies &amp; Safety Screening</div>
+                    <div class="grid-2" style="margin-bottom: 0; gap: 20px;">
+                        <div class="form-group">
+                            <label><i class="fas fa-triangle-exclamation"></i> Do you have any known allergies? *</label>
+                            <select name="has_allergies" required>
+                                <option value="">Select an option...</option>
+                                <option value="No known allergies">No known allergies</option>
+                                <option value="Yes - Food / Herbal / Mushroom allergies">Yes — Food, Herbal, or Mushroom allergies</option>
+                                <option value="Yes - Gluten / Wheat / Dairy sensitivity">Yes — Gluten, Wheat, or Dairy sensitivity</option>
+                                <option value="Yes - Skin / Essential Oil / Fabric sensitivity">Yes — Skin, Essential Oil, or Fabric sensitivity</option>
+                                <option value="Multiple allergies (detailed below)">Multiple allergies (detailed below)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-pills"></i> Are you pregnant, nursing, or on chronic medication?</label>
+                            <select name="medical_status">
+                                <option value="None">None of these</option>
+                                <option value="On chronic medication">Yes — Currently on chronic medication</option>
+                                <option value="Pregnant or breastfeeding">Yes — Pregnant or breastfeeding</option>
+                                <option value="Prefer to discuss privately with Dimpho">Prefer to discuss privately with Dimpho</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-notes-medical"></i> Please list any specific allergies (e.g., mushrooms, wheat/gluten, caffeine, nuts, skin sensitivities) *</label>
+                        <input type="text" name="allergy_details" placeholder="Write 'None' if you have no allergies, or specify here..." required>
+                    </div>
+
+                    <div class="form-section-label"><i class="fas fa-bullseye"></i> 4. Your Wellness &amp; Home Comfort Goals</div>
+                    <div class="form-group">
+                        <label>Select all areas you would like support with:</label>
+                        <div class="checkbox-grid">
+                            <label class="checkbox-pill"><input type="checkbox" name="goals[]" value="Brain Focus & Memory"> Brain Focus &amp; Memory</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="goals[]" value="Daily Energy & Fatigue"> Daily Energy &amp; Vitality</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="goals[]" value="Gut & Digestive Wellness"> Gut &amp; Digestive Support</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="goals[]" value="Stress & Muscle Relaxation"> Stress &amp; Muscle Relief</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="goals[]" value="Skin & Body Nourishment"> Skin &amp; Body Care</label>
+                            <label class="checkbox-pill"><input type="checkbox" name="goals[]" value="Restful Sleep & Luxury Bedding"> Restful Sleep &amp; Bedding</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-comment-dots"></i> Tell Dimpho more about what you are looking for *</label>
+                        <textarea name="message" rows="4" placeholder="Share your wellness goals, preferred DXN products, or bedding size/color preferences..." required></textarea>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <i class="fas fa-circle-info" style="color: var(--secondary-dark);"></i> <strong>Wellness Note:</strong> DXN products are natural nutritional and personal care supplements designed to support general well-being and are not intended to diagnose, treat, or replace prescribed medical care. Sharing your age and allergies helps Dimpho guide you safely.
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%; padding: 18px; font-size: 1.08rem;">
+                        <i class="fas fa-paper-plane"></i> Submit Wellness Questionnaire to Dimpho
+                    </button>
+                </form>
+                
+                <div id="formSuccess">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #1DA851; margin-bottom: 12px;"></i>
+                    <h3>Questionnaire Sent to Dimpho!</h3>
+                    <p>Thank you for sharing your wellness profile with <strong>Healing Hands &amp; Wellness with Dimpho</strong>. Your details and pinned area have been emailed to <strong>nyapholidimpho@gmail.com</strong>.</p>
+                    <p style="font-size: 0.9rem; margin-top: 12px; color: var(--text-secondary);">Want an immediate chat? Message Dimpho on WhatsApp: <strong style="color: #1DA851;">073 422 8762</strong></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================================
+             FAQ
+             ============================================================ -->
+        <section id="faq" style="margin-top: 55px;">
+            <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+            <div style="max-width: 820px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fas fa-question-circle" style="color: var(--secondary-dark); margin-right: 10px;"></i> Why do you ask for my age and allergies in the questionnaire?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Your safety comes first. For example, Spirulina Cereal contains wheat, Lingzhi Black Coffee contains natural coffee, and mushroom supplements may not suit everyone. Knowing your age and allergies allows Dimpho to recommend the right products for you.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fas fa-question-circle" style="color: var(--secondary-dark); margin-right: 10px;"></i> Which areas do you deliver to?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We serve communities across Gauteng (including Soweto, Daveyton, Watville, Tembisa, Katlehong, Mamelodi, Soshanguve, Vaal, and Johannesburg) and North West (including Rustenburg, Phokeng, Mahikeng, Klerksdorp, Potchefstroom, and Brits).
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fas fa-question-circle" style="color: var(--secondary-dark); margin-right: 10px;"></i> Can I order both DXN wellness products and bedding together?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can mix and match anything from our DXN health and skincare range with our Rosemary's Velvet, Moffy, or ABI luxury bedding sets in a single WhatsApp order.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span><i class="fas fa-question-circle" style="color: var(--secondary-dark); margin-right: 10px;"></i> How do I get the full DXN price list?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Simply click any WhatsApp button on this page or message Dimpho directly on 073 422 8762 to receive the latest retail catalog, combo specials, and delivery options.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================================
+             CONTACT
+             ============================================================ -->
+        <section id="contact" style="margin-top: 55px;">
+            <div class="glass-card">
+                <h2 class="section-title">Connect with <span>Dimpho</span></h2>
+                <div class="grid-2" style="margin-bottom: 0;">
+                    <div>
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp" style="color: #1DA851;"></i>
+                            <div>
+                                <strong>WhatsApp Orders &amp; Consultations</strong>
+                                <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20enquire%20about%20Healing%20Hands%20%26%20Wellness." target="_blank">073 422 8762</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Direct Phone</strong>
+                                <a href="tel:0734228762">073 422 8762</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Primary Email</strong>
+                                <a href="mailto:nyapholidimpho@gmail.com">nyapholidimpho@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Consultation Hours</strong>
+                                <span class="sub">Monday – Saturday: 08:00 – 18:00</span><br>
+                                <span class="sub">Sunday: WhatsApp messages welcome</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+                            <a href="https://wa.me/27734228762?text=Hello%20Dimpho%2C%20I%20would%20like%20to%20chat%20about%20wellness%20products." target="_blank" class="btn-primary btn-whatsapp" style="flex: 1; min-width: 160px;">
+                                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                            </a>
+                            <a href="tel:0734228762" class="btn-primary btn-gold" style="flex: 1; min-width: 160px;">
+                                <i class="fas fa-phone"></i> Call Dimpho
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="map-container" style="height: 360px;">
+                            <div id="contactMap"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============================================================
+             FOOTER
+             ============================================================ -->
+        <footer class="footer">
+            <div style="font-size: 0.88rem; color: var(--primary-dark); font-weight: 700;">
+                © 2026 Healing Hands &amp; Wellness with Dimpho · All Rights Reserved
+            </div>
+            <div class="footer-links">
+                <a href="#flyer-slider">Product Flyers</a>
+                <a href="#about">Our Vision</a>
+                <a href="#portfolio">Catalog</a>
+                <a href="#wellness-game">Wellness Game</a>
+                <a href="#questionnaire">Questionnaire</a>
+                <a href="#contact">Contact</a>
+                <a href="https://wa.me/27734228762" target="_blank"><i class="fab fa-whatsapp"></i> 073 422 8762</a>
+            </div>
+            <div style="margin-top: 12px; font-size: 0.76rem; color: var(--text-muted); font-family: var(--font-mono);">
+                Holistic Healing · Official DXN Wellness Range · Luxury Home Bedding
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // ============================================================
+        // FAINT DISTANT PARTICLES (Soft Sage & Warm Gold)
+        // ============================================================
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 36, density: { enable: true, value_area: 1200 } },
+                color: { value: ["#2D8A63", "#B6804B", "#74C69D", "#D4A373"] },
+                shape: { type: "circle" },
+                opacity: { value: 0.22, random: true },
+                size: { value: 2.2, random: true },
+                line_linked: { enable: true, distance: 170, color: "#2D8A63", opacity: 0.08, width: 1 },
+                move: { enable: true, speed: 0.45, direction: "none", random: true }
+            },
+            interactivity: { events: { onhover: { enable: true, mode: "repulse" } } }
+        });
+
+        // ============================================================
+        // 15 PRODUCT FLYERS SLIDER (WELLNESS FIRST, BEDDING LAST)
+        // ============================================================
+        const productFlyers = [
+            // Wellness & Health Range (1 - 12)
+            { num: 1, category: "Wellness", title: "DXN Wellness Spotlight #1", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(1).jpg" },
+            { num: 2, category: "Wellness", title: "DXN Wellness Spotlight #2", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(2).jpg" },
+            { num: 3, category: "Wellness", title: "DXN Wellness Spotlight #3", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(3).jpg" },
+            { num: 4, category: "Wellness", title: "DXN Wellness Spotlight #4", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(4).jpg" },
+            { num: 7, category: "Wellness", title: "DXN Wellness Spotlight #7", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(7).jpg" },
+            { num: 8, category: "Wellness", title: "DXN Wellness Spotlight #8", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(8).jpg" },
+            { num: 9, category: "Wellness", title: "DXN Wellness Spotlight #9", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(9).jpg" },
+            { num: 10, category: "Wellness", title: "DXN Wellness Spotlight #10", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(10).jpg" },
+            { num: 11, category: "Wellness", title: "DXN Wellness Spotlight #11", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(11).jpg" },
+            { num: 12, category: "Wellness", title: "DXN Wellness Spotlight #12", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(12).jpg" },
+            { num: 13, category: "Wellness", title: "DXN Wellness Spotlight #13", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(13).jpg" },
+            { num: 15, category: "Wellness", title: "DXN Wellness Spotlight #15", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(15).jpg" },
+            // Luxury Bedding & Sleep Range LAST (5, 6, 14)
+            { num: 5, category: "Bedding", title: "Luxury Bedding Collection #5", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(5).jpg" },
+            { num: 6, category: "Bedding", title: "Luxury Bedding Collection #6", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(6).jpg" },
+            { num: 14, category: "Bedding", title: "Luxury Bedding Collection #14", url: "https://raw.githubusercontent.com/mindtechindustriesai-alt/my-images/main/Dimpo-product-range%20(14).jpg" }
+        ];
+
+        let flyerAutoScrollInterval = null;
+        let flyerPaused = false;
+        let currentLightboxIndex = 0;
+
+        function buildFlyerSlider() {
+            const track = document.getElementById('flyerTrack');
+            if (!track) return;
+
+            // Render two full passes so the slow glide loops seamlessly
+            const combined = [...productFlyers, ...productFlyers];
+            track.innerHTML = combined.map((item, idx) => {
+                const realIdx = idx % productFlyers.length;
+                const pillClass = item.category === 'Bedding' ? 'bedding' : 'wellness';
+                return `
+                    <div class="flyer-slide-card" onclick="openLightbox(${realIdx})">
+                        <div class="flyer-thumb-wrap">
+                            <span class="flyer-cat-pill ${pillClass}">${item.category}</span>
+                            <img src="${item.url}" alt="${item.title}" loading="lazy">
+                            <span class="flyer-zoom-badge"><i class="fas fa-expand"></i> Click to Read</span>
+                        </div>
+                        <div class="flyer-card-footer">
+                            <span>${item.title}</span>
+                            <small>Open <i class="fas fa-arrow-up-right-from-square"></i></small>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            startFlyerGlide();
+
+            const wrapper = document.getElementById('flyerShowcaseWrapper');
+            wrapper.addEventListener('mouseenter', () => { flyerPaused = true; });
+            wrapper.addEventListener('mouseleave', () => {
+                if (!document.getElementById('flyerLightbox').classList.contains('open')) {
+                    flyerPaused = false;
+                }
+            });
+        }
+
+        function startFlyerGlide() {
+            const viewport = document.getElementById('flyerViewport');
+            if (!viewport) return;
+            if (flyerAutoScrollInterval) clearInterval(flyerAutoScrollInterval);
+
+            // Gentle, slow glide (1px every 32ms ~ 31px/sec) so visitors can easily read & click
+            flyerAutoScrollInterval = setInterval(() => {
+                if (flyerPaused) return;
+                viewport.scrollLeft += 1;
+                const halfScroll = viewport.scrollWidth / 2;
+                if (viewport.scrollLeft >= halfScroll) {
+                    viewport.scrollLeft = 0;
+                }
+            }, 32);
+        }
+
+        function scrollFlyers(delta) {
+            const viewport = document.getElementById('flyerViewport');
+            if (viewport) viewport.scrollBy({ left: delta, behavior: 'smooth' });
+        }
+
+        function toggleFlyerAutoplay() {
+            flyerPaused = !flyerPaused;
+            const btn = document.getElementById('pauseToggleBtn');
+            btn.innerHTML = flyerPaused
+                ? '<i class="fas fa-play"></i> Resume Glide'
+                : '<i class="fas fa-pause"></i> Pause Glide';
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            flyerPaused = true;
+            const item = productFlyers[index];
+            document.getElementById('lightboxTitle').textContent = `${item.title} (${item.category})`;
+            document.getElementById('lightboxImage').src = item.url;
+
+            const waText = encodeURIComponent(`Hello Dimpho! I viewed "${item.title}" on your website and would like to enquire about pricing and benefits.`);
+            document.getElementById('lightboxWhatsappBtn').href = `https://wa.me/27734228762?text=${waText}`;
+
+            document.getElementById('flyerLightbox').classList.add('open');
+        }
+
+        function stepLightbox(dir) {
+            currentLightboxIndex = (currentLightboxIndex + dir + productFlyers.length) % productFlyers.length;
+            openLightbox(currentLightboxIndex);
+        }
+
+        function closeLightbox() {
+            document.getElementById('flyerLightbox').classList.remove('open');
+            flyerPaused = false;
+        }
+
+        function closeLightboxOnBackdrop(e) {
+            if (e.target.id === 'flyerLightbox') closeLightbox();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('flyerLightbox');
+            if (!modal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') stepLightbox(1);
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+        });
+
+        // ============================================================
+        // PRODUCT CATEGORY FILTER
+        // ============================================================
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // ============================================================
+        // WELLNESS BALANCE MINI-GAME
+        // ============================================================
+        const wellnessQuestions = [
+            {
+                prompt: "1. You struggle with afternoon brain fog and need sharper focus for studying or office work. Which DXN supplement is best known for brain & nerve support?",
+                options: [
+                    { text: "DXN Lion's Mane Tablets", correct: true },
+                    { text: "DXN Gano Massage Oil", correct: false },
+                    { text: "Moffy 7-Pcs Comforter Set", correct: false },
+                    { text: "Aloe.V Hand & Body Lotion", correct: false }
+                ],
+                explanation: "Spot on! DXN Lion's Mane (Hericium erinaceus) is prized for supporting mental clarity, memory, and nervous system wellness."
+            },
+            {
+                prompt: "2. You want to replace sugary breakfast cereals with a high-fiber morning meal packed with natural green superfood nutrients. What should you choose?",
+                options: [
+                    { text: "Lingzhi Black Coffee", correct: false },
+                    { text: "DXN Spirulina Cereal", correct: true },
+                    { text: "ABI 10-Pcs Frilled Bedding", correct: false },
+                    { text: "Ganocelium 15g Powder", correct: false }
+                ],
+                explanation: "Correct! DXN Spirulina Cereal combines wholesome wheat fiber with nutrient-dense spirulina for steady morning energy."
+            },
+            {
+                prompt: "3. After a long, stressful week on your feet, your shoulders and back feel tight and tense. Which soothing product helps relax muscles and nourish skin?",
+                options: [
+                    { text: "DXN Lion's Mane Tablets", correct: false },
+                    { text: "DXN Spirulina Cereal", correct: false },
+                    { text: "DXN Gano Massage Oil", correct: true },
+                    { text: "Rosemary's Velvet Fitted Sheet", correct: false }
+                ],
+                explanation: "Yes! DXN Gano Massage Oil blends finest palm oil with Ganoderma lucidum extract to calm tired muscles and hydrate skin."
+            },
+            {
+                prompt: "4. You love rich morning coffee, but regular coffee upsets your stomach or gives you jitters. Which smooth alkaline alternative is enriched with Reishi mushroom?",
+                options: [
+                    { text: "DXN Lingzhi Black Coffee", correct: true },
+                    { text: "DXN Aloe.V Cleanser", correct: false },
+                    { text: "Super King Comforter Set", correct: false },
+                    { text: "Plain Instant Espresso", correct: false }
+                ],
+                explanation: "Great choice! DXN Lingzhi Black Coffee pairs aromatic coffee with Ganoderma extract for smooth, antioxidant-rich alertness."
+            },
+            {
+                prompt: "5. Holistic wellness also includes deep, restorative sleep at night. Which complete 10-piece luxury set upgrades your entire bedroom in royal purple?",
+                options: [
+                    { text: "DXN Ganocelium Capsules", correct: false },
+                    { text: "ABI 10-Pcs Frilled Combo Set", correct: true },
+                    { text: "DXN Spirulina Cereal", correct: false },
+                    { text: "DXN Gano Massage Oil", correct: false }
+                ],
+                explanation: "Well done! Restful sleep is the foundation of healing—and the ABI 10-Pcs Frilled Combo Set brings luxury comfort home."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const q = wellnessQuestions[currentQ];
+            document.getElementById('gameStep').textContent = currentQ + 1;
+            document.getElementById('gamePrompt').textContent = q.prompt;
+            document.getElementById('gameFeedback').style.display = 'none';
+
+            const optionsDiv = document.getElementById('gameOptions');
+            optionsDiv.innerHTML = '';
+
+            q.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = 'game-option-btn';
+                btn.innerHTML = `<i class="fas fa-leaf" style="color: var(--primary-light);"></i> <span>${opt.text}</span>`;
+                btn.onclick = () => selectAnswer(btn, opt.correct, q.explanation);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedBtn, isCorrect, explanation) {
+            if (answered) return;
+            answered = true;
+
+            const allBtns = document.querySelectorAll('.game-option-btn');
+            allBtns.forEach((b, i) => {
+                b.disabled = true;
+                if (wellnessQuestions[currentQ].options[i].correct) {
+                    b.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('gameScore').textContent = score;
+            } else {
+                selectedBtn.classList.add('wrong');
+            }
+
+            const feedbackBox = document.getElementById('gameFeedback');
+            document.getElementById('gameFeedbackText').textContent = (isCorrect ? "✅ " : "💡 ") + explanation;
+            document.getElementById('nextQuestionBtn').innerHTML = currentQ < wellnessQuestions.length - 1
+                ? 'Next Challenge <i class="fas fa-arrow-right"></i>'
+                : 'See My Wellness Score <i class="fas fa-trophy"></i>';
+            feedbackBox.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < wellnessQuestions.length) {
+                renderQuestion();
+            } else {
+                showGameResults();
+            }
+        }
+
+        function showGameResults() {
+            document.getElementById('gamePlayArea').style.display = 'none';
+            const resArea = document.getElementById('gameResultArea');
+            resArea.style.display = 'block';
+
+            document.getElementById('finalScoreTitle').textContent = `You Scored ${score} out of ${wellnessQuestions.length}!`;
+            document.getElementById('finalScoreSummary').textContent =
+                score >= 4
+                    ? "Amazing holistic intuition! You know how to nourish both body and home naturally. Chat with Dimpho on WhatsApp to build your custom bundle."
+                    : "Great start on your natural wellness journey! Fill out the questionnaire below or message Dimpho on WhatsApp for friendly personal guidance.";
+
+            const waMsg = encodeURIComponent(`Hello Dimpho! I just scored ${score}/5 on the Healing Hands Wellness Matcher game and would love personalized advice.`);
+            document.getElementById('gameWhatsappLink').href = `https://wa.me/27734228762?text=${waMsg}`;
+        }
+
+        function resetGame() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('gameScore').textContent = '0';
+            document.getElementById('gameResultArea').style.display = 'none';
+            document.getElementById('gamePlayArea').style.display = 'block';
+            renderQuestion();
+        }
+
+        // ============================================================
+        // AREA DIRECTORY (Gauteng & North West) + FULL MAP PIN
+        // ============================================================
+        const areaDirectory = [
+            { name: "Daveyton, Gauteng", province: "Gauteng", lat: -26.2248, lng: 28.4044 },
+            { name: "Watville, Benoni, Gauteng", province: "Gauteng", lat: -26.2156, lng: 28.3489 },
+            { name: "Tembisa, Gauteng", province: "Gauteng", lat: -25.9964, lng: 28.2268 },
+            { name: "Katlehong, Gauteng", province: "Gauteng", lat: -26.3375, lng: 28.1558 },
+            { name: "Vosloorus, Gauteng", province: "Gauteng", lat: -26.3558, lng: 28.2106 },
+            { name: "Tsakane, Brakpan, Gauteng", province: "Gauteng", lat: -26.3647, lng: 28.3747 },
+            { name: "Kwa-Thema, Springs, Gauteng", province: "Gauteng", lat: -26.2842, lng: 28.4578 },
+            { name: "Soweto, Johannesburg, Gauteng", province: "Gauteng", lat: -26.2485, lng: 27.8540 },
+            { name: "Alexandra, Johannesburg, Gauteng", province: "Gauteng", lat: -26.1036, lng: 28.0972 },
+            { name: "Johannesburg / Sandton, Gauteng", province: "Gauteng", lat: -26.2041, lng: 28.0473 },
+            { name: "Mamelodi, Pretoria, Gauteng", province: "Gauteng", lat: -25.7145, lng: 28.3522 },
+            { name: "Soshanguve, Pretoria, Gauteng", province: "Gauteng", lat: -25.5126, lng: 28.0816 },
+            { name: "Atteridgeville, Pretoria, Gauteng", province: "Gauteng", lat: -25.7689, lng: 28.0753 },
+            { name: "Sebokeng / Evaton, Vaal, Gauteng", province: "Gauteng", lat: -26.5789, lng: 27.8478 },
+            { name: "Rustenburg / Tlhabane, North West", province: "North West", lat: -25.6676, lng: 27.2421 },
+            { name: "Phokeng, Rustenburg, North West", province: "North West", lat: -25.5833, lng: 27.1667 },
+            { name: "Mahikeng / Montshiwa, North West", province: "North West", lat: -25.8653, lng: 25.6442 },
+            { name: "Klerksdorp / Jouberton, North West", province: "North West", lat: -26.8521, lng: 26.6667 },
+            { name: "Potchefstroom / Ikageng, North West", province: "North West", lat: -26.7145, lng: 27.0970 },
+            { name: "Brits / Oukasie, North West", province: "North West", lat: -25.6347, lng: 27.7803 }
+        ];
+
+        let formPinMapInstance = null;
+        let formPinMarker = null;
+
+        function createPinIcon() {
+            return L.divIcon({
+                html: '<div style="background:#1B5E43; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid #D4A373; box-shadow: 0 4px 18px rgba(27,94,67,0.45);"><i class="fas fa-location-pin" style="color:#FFFFFF; font-size:18px;"></i></div>',
+                iconSize: [42, 42],
+                iconAnchor: [21, 21],
+                className: 'custom-pin-marker'
+            });
+        }
+
+        function updateFormPin(lat, lng, labelText, zoomLevel = 12) {
+            const fixedLat = Number(lat).toFixed(4);
+            const fixedLng = Number(lng).toFixed(4);
+
+            document.getElementById('selectedAreaLabel').textContent = labelText;
+            document.getElementById('pinCoordsLabel').textContent = `${fixedLat}, ${fixedLng}`;
+            document.getElementById('pinnedCoordsInput').value = `${fixedLat}, ${fixedLng}`;
+
+            if (formPinMapInstance && formPinMarker) {
+                formPinMarker.setLatLng([lat, lng])
+                    .bindPopup(`<strong style="color:#1B5E43;">${labelText}</strong><br>${fixedLat}, ${fixedLng}`)
+                    .openPopup();
+                formPinMapInstance.setView([lat, lng], zoomLevel);
+            }
+        }
+
+        function handleAreaDropdownChange(val) {
+            if (!val) return;
+            const [name, coords] = val.split('|');
+            const [lat, lng] = coords.split(',').map(Number);
+            document.getElementById('areaSearchInput').value = name;
+            document.getElementById('areaSearchResults').style.display = 'none';
+            updateFormPin(lat, lng, name, 12);
+        }
+
+        function handleAreaTypeSearch(query) {
+            const trimmed = query.trim().toLowerCase();
+            const resultsBox = document.getElementById('areaSearchResults');
+            document.getElementById('selectedAreaLabel').textContent = query.trim() || 'Custom Area';
+
+            if (!trimmed) {
+                resultsBox.style.display = 'none';
+                return;
+            }
+
+            const matches = areaDirectory.filter(item =>
+                item.name.toLowerCase().includes(trimmed) ||
+                item.province.toLowerCase().includes(trimmed)
+            );
+
+            if (matches.length === 0) {
+                resultsBox.style.display = 'none';
+                return;
+            }
+
+            resultsBox.innerHTML = matches.map(m => `
+                <div class="search-result-item" onclick="selectSearchMatch('${m.name.replace(/'/g, "\\'")}', ${m.lat}, ${m.lng})">
+                    <span><i class="fas fa-map-marker-alt" style="color:var(--primary); margin-right:8px;"></i>${m.name}</span>
+                    <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--secondary-dark); font-weight:700;">${m.province}</span>
+                </div>
+            `).join('');
+            resultsBox.style.display = 'block';
+        }
+
+        function selectSearchMatch(name, lat, lng) {
+            document.getElementById('areaSearchInput').value = name;
+            document.getElementById('areaSearchResults').style.display = 'none';
+
+            const selectEl = document.getElementById('areaSelect');
+            const optionVal = `${name}|${lat},${lng}`;
+            if ([...selectEl.options].some(o => o.value === optionVal)) {
+                selectEl.value = optionVal;
+            }
+
+            updateFormPin(lat, lng, name, 12);
+        }
+        
+        // ============================================================
+        // MAPS (Coverage Map, Full Pin Questionnaire Map & Contact Map)
+        // ============================================================
+        function initMaps() {
+            const gautengCenter = [-26.2041, 28.0473];
+            const northWestPoint = [-25.6676, 27.2421];
+            const mapMidpoint = [-25.95, 27.65];
+
+            const markerIcon = L.divIcon({
+                html: '<div style="background:#1B5E43; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:3px solid #D4A373; box-shadow: 0 4px 16px rgba(27,94,67,0.4);"><i class="fas fa-hand-holding-heart" style="color:#FFFFFF; font-size:17px;"></i></div>',
+                iconSize: [40, 40],
+                className: 'custom-marker'
+            });
+
+            ['coverageMap', 'contactMap'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                try {
+                    const map = L.map(id).setView(mapMidpoint, 8);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OSM',
+                        maxZoom: 18
+                    }).addTo(map);
+
+                    L.marker(gautengCenter, { icon: markerIcon }).addTo(map)
+                        .bindPopup('<strong style="color:#1B5E43;">Gauteng Hub</strong><br>Township &amp; Metro Deliveries');
+
+                    L.marker(northWestPoint, { icon: markerIcon }).addTo(map)
+                        .bindPopup('<strong style="color:#1B5E43;">North West Outreach</strong><br>Rustenburg, Mahikeng, Potch &amp; Surrounds');
+
+                    setTimeout(() => map.invalidateSize(), 300);
+                } catch (e) {
+                    console.warn('Map init warning:', e);
+                }
+            });
+
+            const pinMapEl = document.getElementById('formPinMap');
+            if (pinMapEl) {
+                try {
+                    const initialLat = -26.2248;
+                    const initialLng = 28.4044;
+                    formPinMapInstance = L.map('formPinMap').setView([initialLat, initialLng], 9);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OSM',
+                        maxZoom: 18
+                    }).addTo(formPinMapInstance);
+
+                    formPinMarker = L.marker([initialLat, initialLng], {
+                        icon: createPinIcon(),
+                        draggable: true
+                    }).addTo(formPinMapInstance)
+                        .bindPopup('<strong style="color:#1B5E43;">Daveyton, Gauteng</strong><br>Drag pin or click anywhere on map');
+
+                    formPinMarker.on('dragend', function(ev) {
+                        const pos = ev.target.getLatLng();
+                        updateFormPin(pos.lat, pos.lng, document.getElementById('areaSearchInput').value.trim() || 'Custom Pinned Location', formPinMapInstance.getZoom());
+                    });
+
+                    formPinMapInstance.on('click', function(ev) {
+                        updateFormPin(ev.latlng.lat, ev.latlng.lng, document.getElementById('areaSearchInput').value.trim() || 'Custom Pinned Location', formPinMapInstance.getZoom());
+                    });
+
+                    setTimeout(() => formPinMapInstance.invalidateSize(), 300);
+                } catch (e) {
+                    console.warn('Pin map warning:', e);
+                }
+            }
+        }
+        
+        // ============================================================
+        // FORM SUBMISSION FEEDBACK
+        // ============================================================
+        const wellnessForm = document.getElementById('wellnessForm');
+        if (wellnessForm) {
+            wellnessForm.addEventListener('submit', function() {
+                const formSuccess = document.getElementById('formSuccess');
+                setTimeout(function() {
+                    wellnessForm.style.display = 'none';
+                    formSuccess.style.display = 'block';
+                    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 1200);
+            });
+        }
+        
+        // ============================================================
+        // FAQ TOGGLE
+        // ============================================================
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const isActive = element.classList.contains('active');
+            document.querySelectorAll('.faq-question').forEach(q => {
+                q.classList.remove('active');
+                q.nextElementSibling.classList.remove('active');
+            });
+            if (!isActive) {
+                element.classList.add('active');
+                answer.classList.add('active');
+            }
+        }
+        
+        // ============================================================
+        // INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            buildFlyerSlider();
+            renderQuestion();
+            initMaps();
+        });
+    </script>
+</body>
+</html>
